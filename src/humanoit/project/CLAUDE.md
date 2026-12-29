@@ -35,8 +35,12 @@ The pairing survives restarts if the workspace has a persistent profile. The edi
 | 3D hair from a photo (SAFE-Hair) | Not available: its installer supports only Mac and Windows. Design hair with the `humanoit-hair` skill, or use Meshy. |
 | Voice to face animation | Not available: it needs a MetaHuman mapping file that Humanoit doesn't publish. |
 
+## Blender
+
+Humanoit designs the character; Blender finishes animation, renders and printable parts. It's installed with its own connector (the `blender` MCP server) but closed, so the `blender` tools fail until you or the user open it. Use the `blender` skill for the way from Humanoit to Blender and for animation, and `blender-figure` for 3D printing and joints.
+
 If something fails, the logs are in `~/Humanoit/Logs` (`editor`, `companion`, `motion`, `cloth`).
 
 ## For 3D printing
 
-Humanoit makes characters for games and rendering, so an export isn't ready to print: clothes are thin sheets and hair is strands. Pose the character (an A-pose or T-pose if it will get joints), then export **Surface model** (OBJ) or a rigged GLB. The STL Repair workspace's Print-ready option can make it solid, and the Figure Workshop workspace can add joints. Tell the user this before they spend time on fine hair or fabric detail that won't print.
+Humanoit makes characters for games and rendering, so an export isn't ready to print: clothes are thin sheets and hair is strands. Use the `blender-figure` skill to make it solid, cut joints and export parts. Tell the user this before they spend time on fine hair or fabric detail that won't print.

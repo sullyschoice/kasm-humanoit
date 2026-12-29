@@ -9,11 +9,13 @@ set -x
 # Kasm's default profile is world-writable; keep other accounts out of the home folder.
 chmod go-w "$HOME"
 
-# Tell Claude Code about Humanoit's MCP server. An existing choice (persistent profiles) is kept.
+# Tell Claude Code about Humanoit's MCP server and Blender's connector. An existing choice (persistent profiles) is kept.
 CONFIG=$HOME/.claude.json
 [ -s "$CONFIG" ] || (umask 077; echo '{}' > "$CONFIG")
 if MERGED=$(jq --arg server "$APP/mcp/server.mjs" --arg editor "$EDITOR_ORIGIN" '.mcpServers =
-        ({"humanoit": {"type": "stdio", "command": "/usr/bin/node", "args": [$server, $editor], "env": {}}}
+        ({"humanoit": {"type": "stdio", "command": "/usr/bin/node", "args": [$server, $editor], "env": {}},
+          "blender": {"type": "stdio", "command": "/opt/figure/bin/blender-mcp", "args": [],
+            "env": {"BLENDER_PATH": "/opt/figure/scripts/blender.sh"}}}
         + (.mcpServers // {}))' "$CONFIG"); then
     printf '%s\n' "$MERGED" > "$CONFIG"
 fi

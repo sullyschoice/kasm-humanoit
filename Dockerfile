@@ -22,10 +22,15 @@ RUN bash $INST_SCRIPTS/humanoit/install_tools.sh
 RUN bash $INST_SCRIPTS/humanoit/install_cloth.sh
 RUN bash $INST_SCRIPTS/humanoit/install_humanoit.sh && rm -rf $INST_SCRIPTS/humanoit/
 
-# Lets the browser draw and the cloth solver compute on an NVIDIA GPU
+COPY ./src/figure/scripts/ /opt/figure/scripts/
+COPY ./src/figure/install_blender.sh ./src/figure/blender/ /tmp/figure-build/
+RUN chmod +x /opt/figure/scripts/*.sh && bash /tmp/figure-build/install_blender.sh
+
+# Lets the browser and Blender draw and the cloth solver compute on an NVIDIA GPU
 ENV NVIDIA_DRIVER_CAPABILITIES=graphics,compat32,utility,compute
 
 COPY ./src/humanoit/project/ /opt/humanoit/project/
+COPY ./src/humanoit/skills/ /opt/humanoit/skills/
 COPY ./src/humanoit/scripts/ /opt/humanoit/scripts/
 RUN bash /opt/humanoit/scripts/desktop_shortcuts.sh && rm /opt/humanoit/scripts/desktop_shortcuts.sh && \
  chmod +x /opt/humanoit/scripts/*.sh && \

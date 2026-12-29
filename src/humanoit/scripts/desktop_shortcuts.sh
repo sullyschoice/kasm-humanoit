@@ -19,6 +19,10 @@ DESKTOP
 
 shortcut humanoit "Humanoit" "Shape, dress and animate 3D characters" \
     /opt/humanoit/scripts/humanoit.sh /opt/humanoit/scripts/humanoit.svg
+shortcut figure-blender "Blender" "Animate, render or prepare a character for printing" \
+    "/opt/figure/scripts/figure_blender.sh %f" /opt/figure/blender/blender.svg
+echo "MimeType=application/x-blender;" | tee -a /usr/share/applications/figure-blender.desktop \
+    >> "$HOME/Desktop/figure-blender.desktop"
 shortcut claude-code "Claude Code" "Ask Claude to work on the character in Humanoit" \
     /opt/humanoit/scripts/claude_terminal.sh utilities-terminal
 shortcut humanoit-motion "Set up text to motion" "Install the full motion model (optional, large)" \
@@ -44,6 +48,7 @@ cat > "$HOME/.config/mimeapps.list" <<'MIME'
 x-scheme-handler/http=google-chrome.desktop
 x-scheme-handler/https=google-chrome.desktop
 text/html=google-chrome.desktop
+application/x-blender=figure-blender.desktop
 image/png=org.nomacs.ImageLounge.desktop
 image/jpeg=org.nomacs.ImageLounge.desktop
 image/webp=org.nomacs.ImageLounge.desktop
