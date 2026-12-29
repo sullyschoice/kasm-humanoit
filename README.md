@@ -12,7 +12,7 @@ A Kasm workspace for designing 3D characters with [Humanoit](https://github.com/
 
 ## Using it
 
-1. Start the workspace and accept the terms for Humanoit's character and content files. Installed from the registry, Kasm asks in a form before the session starts; otherwise the workspace asks. It then downloads them (about 150 MB), once if you use a persistent profile. They aren't in this image because their licenses don't allow it.
+1. Start the workspace. The first time, Humanoit asks you to accept the terms for its character and content files, then downloads them (about 150 MB). They aren't in this image because their licenses don't allow it.
 2. Choose **New Project** in the editor, on the left.
 3. Sign in to Claude Code, on the right, with your own Claude account or API key.
 4. Connect the two. In the editor, open **Settings → Integrations → AI assistant (MCP)** and choose **Enable MCP**. Click **Connect** and **Allow connection** if asked. Turn on the permissions you want, choose **Copy instructions**, close Settings and paste into Claude Code.
