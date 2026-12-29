@@ -2,13 +2,20 @@
 # Opens the Humanoit editor. The first time, it asks about the terms and downloads the character.
 . /opt/humanoit/scripts/env.sh
 TITLE=Humanoit
+# Written by Kasm when the workspace has the launch form from the registry
+LAUNCH_FORM=/dockerstartup/launch_selections.json
 FIRST_RUN="node /opt/humanoit/scripts/first_run.mjs"
+
+accepted() {
+    [ "$HUMANOIT_ACCEPT_TERMS" = 1 ] ||
+        jq -e '.epic_terms == "accept" and .humanoit_terms == "accept"' "$LAUNCH_FORM" >/dev/null 2>&1
+}
 
 exec 8>/tmp/humanoit-launcher.lock
 flock -n 8 || exit 0
 
 if ! $FIRST_RUN --check; then
-    if [ "$HUMANOIT_ACCEPT_TERMS" != 1 ]; then
+    if ! accepted; then
         zenity --question --title "$TITLE" --width 520 --icon=dialog-information \
             --ok-label "I accept, download" --cancel-label "Not now" --text "\
 Humanoit needs its character and content files, about 150 MB. They have their own terms, so they are downloaded from the publisher instead of coming with this workspace.
